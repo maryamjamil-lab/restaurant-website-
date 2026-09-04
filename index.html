@@ -1,0 +1,833 @@
+<!-- ================= index.html ================= -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Zaayka — Desi Kitchen, Lahore</title>
+<meta name="description" content="Zaayka is a family-run desi kitchen in Lahore serving hand-spiced karahis, slow-cooked handis and smoky BBQ since 2015." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- ================= NAVBAR ================= -->
+<header class="navbar" id="navbar">
+  <div class="navbar__inner">
+    <a href="#home" class="brand">
+      <span class="brand__mark">Z</span>
+      <span class="brand__name">Zaayka</span>
+    </a>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="#home" class="nav-link active">Home</a>
+      <a href="#about" class="nav-link">About</a>
+      <a href="#menu" class="nav-link">Menu</a>
+      <a href="#gallery" class="nav-link">Gallery</a>
+      <a href="#services" class="nav-link">Services</a>
+      <a href="#contact" class="nav-link">Contact</a>
+    </nav>
+
+    <div class="navbar__actions">
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+        <i class="fa-solid fa-moon"></i>
+      </button>
+      <button class="cart-btn" id="cartToggle" aria-label="Open cart">
+        <i class="fa-solid fa-bag-shopping"></i>
+        <span class="cart-badge" id="cartBadge">0</span>
+      </button>
+      <a href="#booking" class="btn btn--primary btn--sm">Book a Table</a>
+      <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#home" class="mobile-link">Home</a>
+  <a href="#about" class="mobile-link">About</a>
+  <a href="#menu" class="mobile-link">Menu</a>
+  <a href="#gallery" class="mobile-link">Gallery</a>
+  <a href="#services" class="mobile-link">Services</a>
+  <a href="#contact" class="mobile-link">Contact</a>
+  <a href="#booking" class="btn btn--primary mobile-book">Book a Table</a>
+</div>
+<div class="mobile-overlay" id="mobileOverlay"></div>
+
+<!-- ================= CART SIDEBAR ================= -->
+<div class="cart-overlay" id="cartOverlay"></div>
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-sidebar__header">
+    <h3>Your Cart</h3>
+    <button class="cart-sidebar__close" id="cartClose"><i class="fa-solid fa-xmark"></i></button>
+  </div>
+  <div class="cart-sidebar__items" id="cartItems">
+    <div class="cart-sidebar__empty">
+      <i class="fa-solid fa-bag-shopping"></i>
+      <p>Your cart is empty</p>
+      <p style="font-size:13px; margin-top:4px;">Add some delicious dishes!</p>
+    </div>
+  </div>
+  <div class="cart-sidebar__footer">
+    <div class="cart-sidebar__total">
+      <span>Total</span>
+      <span id="cartTotal">Rs 0</span>
+    </div>
+    <button class="btn btn--primary btn--block" id="checkoutBtn">Proceed to Checkout</button>
+  </div>
+</div>
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="home">
+  <div class="hero__inner">
+    <div class="hero__text">
+      <p class="hero__location"><i class="fa-solid fa-location-dot"></i> Main Boulevard, Lahore</p>
+      <h1 class="hero__headline">
+        Every dish carries<br />
+        a story of <em>home</em>.
+      </h1>
+      <p class="hero__desc">
+        Zaayka is a family-run desi kitchen where hand-ground spices, slow-cooked handis
+        and smoky tandoor breads are made the way our grandmothers made them —
+        just plated a little more beautifully.
+      </p>
+      <div class="hero__cta">
+        <a href="#booking" class="btn btn--primary">Book a Table</a>
+        <a href="#menu" class="btn btn--ghost">Explore Menu <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+    </div>
+
+    <div class="hero__visual">
+      <div class="hero__image-frame">
+        <img src="https://images.unsplash.com/photo-1631452180519-c014fe946bc7?auto=format&fit=crop&w=900&q=80" alt="Signature chicken karahi served in a traditional pan" />
+      </div>
+      <div class="hero__badge">
+        <span class="hero__badge-stars">★★★★★</span>
+        <span class="hero__badge-text">4.8 from 3,200+ diners</span>
+      </div>
+      <div class="hero__tag">Est. 2015</div>
+    </div>
+  </div>
+  <div class="hero__scroll-cue"><span></span></div>
+</section>
+
+<!-- ================= FEATURED DISHES ================= -->
+<section class="featured" id="featured">
+  <div class="section-head">
+    <h2>Chef's Signatures</h2>
+    <p>Three dishes our regulars order before they've even sat down.</p>
+  </div>
+
+  <div class="featured-list">
+    <article class="featured-item">
+      <div class="featured-item__image">
+        <img src="https://images.unsplash.com/photo-1631452180519-c014fe946bc7?auto=format&fit=crop&w=800&q=80" alt="Chicken Karahi in rich tomato gravy" loading="lazy" />
+      </div>
+      <div class="featured-item__text">
+        <span class="featured-item__rating"><i class="fa-solid fa-star"></i> 4.9 (860)</span>
+        <h3>Chicken Karahi</h3>
+        <p>Bone-in chicken tossed with hand-crushed ginger, green chillies and vine tomatoes,
+          finished in the karahi it was cooked in — still bubbling when it reaches you.</p>
+        <div class="featured-item__footer">
+          <span class="price">Rs 850</span>
+          <a href="#menu" class="link-arrow">View on menu <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </div>
+    </article>
+
+    <article class="featured-item featured-item--reverse">
+      <div class="featured-item__image">
+        <img src="https://images.unsplash.com/photo-1633945274405-b6c8069047b0?auto=format&fit=crop&w=800&q=80" alt="Mutton Handi slow-cooked in clay pot" loading="lazy" />
+      </div>
+      <div class="featured-item__text">
+        <span class="featured-item__rating"><i class="fa-solid fa-star"></i> 4.8 (610)</span>
+        <h3>Mutton Handi</h3>
+        <p>Slow-cooked for four hours until the mutton falls off the bone, in a gravy
+          built from twelve whole spices roasted fresh every morning.</p>
+        <div class="featured-item__footer">
+          <span class="price">Rs 1,250</span>
+          <a href="#menu" class="link-arrow">View on menu <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </div>
+    </article>
+
+    <article class="featured-item">
+      <div class="featured-item__image">
+        <img src="https://images.unsplash.com/photo-1631515243349-e0cb75fb8d3a?auto=format&fit=crop&w=800&q=80" alt="Butter Chicken in creamy tomato sauce" loading="lazy" />
+      </div>
+      <div class="featured-item__text">
+        <span class="featured-item__rating"><i class="fa-solid fa-star"></i> 4.9 (1.1k)</span>
+        <h3>Butter Chicken</h3>
+        <p>Char-grilled chicken folded into a velvety tomato-butter sauce — the dish
+          most first-time guests come back to order again.</p>
+        <div class="featured-item__footer">
+          <span class="price">Rs 650</span>
+          <a href="#menu" class="link-arrow">View on menu <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section class="about" id="about">
+  <div class="about__inner">
+    <div class="about__image">
+      <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=800&q=80" alt="Warm interior of the Zaayka dining room" />
+    </div>
+    <div class="about__text">
+      <h2>A kitchen that started<br />with one karahi</h2>
+      <p>In 2015, Zaayka opened as a four-table shop on a side street off Main Boulevard —
+        one karahi, one cook, and recipes carried over from a family kitchen in old Lahore.
+        A decade later the dining room has grown, but nothing about how we cook has changed:
+        spices are still ground by hand each morning, and every gravy still starts the
+        same way it did on day one.</p>
+      <p>We're not chasing trends. We're chasing the taste that made you finish
+        the plate and ask for more roti.</p>
+
+      <div class="stats" id="statsGrid">
+        <div class="stat">
+          <span class="stat__number" data-count="10">0</span><span class="stat__plus">+</span>
+          <span class="stat__label">Years serving Lahore</span>
+        </div>
+        <div class="stat">
+          <span class="stat__number" data-count="50">0</span><span class="stat__plus">+</span>
+          <span class="stat__label">Signature dishes</span>
+        </div>
+        <div class="stat">
+          <span class="stat__number" data-count="10">0</span><span class="stat__plus">K</span>
+          <span class="stat__label">Happy customers</span>
+        </div>
+        <div class="stat">
+          <span class="stat__number" data-count="20">0</span><span class="stat__plus">+</span>
+          <span class="stat__label">Kitchen staff</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MENU ================= -->
+<section class="menu" id="menu">
+  <div class="section-head section-head--light">
+    <h2>Our Menu</h2>
+    <p>Everything is made to order — the wait is the spices doing their job.</p>
+  </div>
+
+  <div class="menu__tabs" id="menuTabs">
+    <button class="menu__tab active" data-filter="all">All</button>
+    <button class="menu__tab" data-filter="starters">Starters</button>
+    <button class="menu__tab" data-filter="mains">Main Course</button>
+    <button class="menu__tab" data-filter="biryani">Biryani &amp; Rice</button>
+    <button class="menu__tab" data-filter="bbq">BBQ &amp; Grill</button>
+    <button class="menu__tab" data-filter="bread">Breads</button>
+    <button class="menu__tab" data-filter="drinks">Desserts &amp; Drinks</button>
+  </div>
+
+  <div class="menu__grid" id="menuGrid">
+
+    <div class="menu-card" data-category="mains" data-name="Chicken Karahi" data-price="850">
+      <div class="menu-card__image">
+        <img src="https://images.unsplash.com/photo-1631452180519-c014fe946bc7?auto=format&fit=crop&w=500&q=80" alt="Chicken Karahi" loading="lazy" />
+        <button class="menu-card__save" aria-label="Save dish"><i class="fa-regular fa-heart"></i></button>
+      </div>
+      <div class="menu-card__body">
+        <div class="menu-card__top">
+          <h3>Chicken Karahi</h3>
+          <span class="menu-card__rating"><i class="fa-solid fa-star"></i> 4.9</span>
+        </div>
+        <p>Spicy chicken simmered in a rich tomato gravy.</p>
+        <div class="menu-card__footer">
+          <span class="price">Rs 850</span>
+          <span class="menu-card__cat">Main Course</span>
+          <button class="menu-card__add-cart" data-name="Chicken Karahi" data-price="850">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-card" data-category="biryani" data-name="Beef Biryani" data-price="350">
+      <div class="menu-card__image">
+        <img src="https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=500&q=80" alt="Beef Biryani" loading="lazy" />
+        <button class="menu-card__save" aria-label="Save dish"><i class="fa-regular fa-heart"></i></button>
+      </div>
+      <div class="menu-card__body">
+        <div class="menu-card__top">
+          <h3>Beef Biryani</h3>
+          <span class="menu-card__rating"><i class="fa-solid fa-star"></i> 4.7</span>
+        </div>
+        <p>Aromatic long-grain rice layered with tender beef.</p>
+        <div class="menu-card__footer">
+          <span class="price">Rs 350</span>
+          <span class="menu-card__cat">Biryani &amp; Rice</span>
+          <button class="menu-card__add-cart" data-name="Beef Biryani" data-price="350">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-card" data-category="mains" data-name="Mutton Handi" data-price="1250">
+      <div class="menu-card__image">
+        <img src="https://images.unsplash.com/photo-1633945274405-b6c8069047b0?auto=format&fit=crop&w=500&q=80" alt="Mutton Handi" loading="lazy" />
+        <button class="menu-card__save" aria-label="Save dish"><i class="fa-regular fa-heart"></i></button>
+      </div>
+      <div class="menu-card__body">
+        <div class="menu-card__top">
+          <h3>Mutton Handi</h3>
+          <span class="menu-card__rating"><i class="fa-solid fa-star"></i> 4.8</span>
+        </div>
+        <p>Slow-cooked mutton in a twelve-spice gravy.</p>
+        <div class="menu-card__footer">
+          <span class="price">Rs 1,250</span>
+          <span class="menu-card__cat">Main Course</span>
+          <button class="menu-card__add-cart" data-name="Mutton Handi" data-price="1250">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-card" data-category="bbq" data-name="Chicken Malai Boti" data-price="650">
+      <div class="menu-card__image">
+        <img src="https://images.unsplash.com/photo-1567337710282-00832b415979?auto=format&fit=crop&w=500&q=80" alt="Chicken Malai Boti skewers" loading="lazy" />
+        <button class="menu-card__save" aria-label="Save dish"><i class="fa-regular fa-heart"></i></button>
+      </div>
+      <div class="menu-card__body">
+        <div class="menu-card__top">
+          <h3>Chicken Malai Boti</h3>
+          <span class="menu-card__rating"><i class="fa-solid fa-star"></i> 4.6</span>
+        </div>
+        <p>Creamy, char-grilled chicken cubes off the tandoor.</p>
+        <div class="menu-card__footer">
+          <span class="price">Rs 650</span>
+          <span class="menu-card__cat">BBQ &amp; Grill</span>
+          <button class="menu-card__add-cart" data-name="Chicken Malai Boti" data-price="650">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-card" data-category="mains" data-name="Butter Chicken" data-price="650">
+      <div class="menu-card__image">
+        <img src="https://images.unsplash.com/photo-1631515243349-e0cb75fb8d3a?auto=format&fit=crop&w=500&q=80" alt="Butter Chicken" loading="lazy" />
+        <button class="menu-card__save" aria-label="Save dish"><i class="fa-regular fa-heart"></i></button>
+      </div>
+      <div class="menu-card__body">
+        <div class="menu-card__top">
+          <h3>Butter Chicken</h3>
+          <span class="menu-card__rating"><i class="fa-solid fa-star"></i> 4.9</span>
+        </div>
+        <p>Char-grilled chicken in a velvety tomato-butter sauce.</p>
+        <div class="menu-card__footer">
+          <span class="price">Rs 650</span>
+          <span class="menu-card__cat">Main Course</span>
+          <button class="menu-card__add-cart" data-name="Butter Chicken" data-price="650">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-card" data-category="starters" data-name="Daal Makhni" data-price="230">
+      <div class="menu-card__image">
+        <img src="https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?auto=format&fit=crop&w=500&q=80" alt="Daal Makhni" loading="lazy" />
+        <button class="menu-card__save" aria-label="Save dish"><i class="fa-regular fa-heart"></i></button>
+      </div>
+      <div class="menu-card__body">
+        <div class="menu-card__top">
+          <h3>Daal Makhni</h3>
+          <span class="menu-card__rating"><i class="fa-solid fa-star"></i> 4.5</span>
+        </div>
+        <p>Rich, buttery black lentils simmered overnight.</p>
+        <div class="menu-card__footer">
+          <span class="price">Rs 230</span>
+          <span class="menu-card__cat">Starters</span>
+          <button class="menu-card__add-cart" data-name="Daal Makhni" data-price="230">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-card" data-category="bbq" data-name="Tikka Boti" data-price="450">
+      <div class="menu-card__image">
+        <img src="https://images.unsplash.com/photo-1529042410759-befb1204b468?auto=format&fit=crop&w=500&q=80" alt="Tikka Boti platter" loading="lazy" />
+        <button class="menu-card__save" aria-label="Save dish"><i class="fa-regular fa-heart"></i></button>
+      </div>
+      <div class="menu-card__body">
+        <div class="menu-card__top">
+          <h3>Tikka Boti</h3>
+          <span class="menu-card__rating"><i class="fa-solid fa-star"></i> 4.6</span>
+        </div>
+        <p>Smoky grilled chicken marinated in whole spices.</p>
+        <div class="menu-card__footer">
+          <span class="price">Rs 450</span>
+          <span class="menu-card__cat">BBQ &amp; Grill</span>
+          <button class="menu-card__add-cart" data-name="Tikka Boti" data-price="450">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-card" data-category="starters" data-name="Seekh Kabab" data-price="380">
+      <div class="menu-card__image">
+        <img src="https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=500&q=80" alt="Seekh Kabab" loading="lazy" />
+        <button class="menu-card__save" aria-label="Save dish"><i class="fa-regular fa-heart"></i></button>
+      </div>
+      <div class="menu-card__body">
+        <div class="menu-card__top">
+          <h3>Seekh Kabab</h3>
+          <span class="menu-card__rating"><i class="fa-solid fa-star"></i> 4.7</span>
+        </div>
+        <p>Juicy minced-meat kababs, bold with spice.</p>
+        <div class="menu-card__footer">
+          <span class="price">Rs 380</span>
+          <span class="menu-card__cat">Starters</span>
+          <button class="menu-card__add-cart" data-name="Seekh Kabab" data-price="380">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-card" data-category="bread" data-name="Fresh Roti & Naan" data-price="25">
+      <div class="menu-card__image">
+        <img src="https://images.unsplash.com/photo-1600891964092-4316c288032e?auto=format&fit=crop&w=500&q=80" alt="Fresh Roti and Naan" loading="lazy" />
+        <button class="menu-card__save" aria-label="Save dish"><i class="fa-regular fa-heart"></i></button>
+      </div>
+      <div class="menu-card__body">
+        <div class="menu-card__top">
+          <h3>Fresh Roti &amp; Naan</h3>
+          <span class="menu-card__rating"><i class="fa-solid fa-star"></i> 4.8</span>
+        </div>
+        <p>Baked to order in our clay tandoor oven.</p>
+        <div class="menu-card__footer">
+          <span class="price">Rs 25</span>
+          <span class="menu-card__cat">Breads</span>
+          <button class="menu-card__add-cart" data-name="Fresh Roti & Naan" data-price="25">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-card" data-category="drinks" data-name="Kheer" data-price="180">
+      <div class="menu-card__image">
+        <img src="https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=500&q=80" alt="Kheer dessert" loading="lazy" />
+        <button class="menu-card__save" aria-label="Save dish"><i class="fa-regular fa-heart"></i></button>
+      </div>
+      <div class="menu-card__body">
+        <div class="menu-card__top">
+          <h3>Kheer</h3>
+          <span class="menu-card__rating"><i class="fa-solid fa-star"></i> 4.6</span>
+        </div>
+        <p>Slow-cooked rice pudding with cardamom and nuts.</p>
+        <div class="menu-card__footer">
+          <span class="price">Rs 180</span>
+          <span class="menu-card__cat">Desserts &amp; Drinks</span>
+          <button class="menu-card__add-cart" data-name="Kheer" data-price="180">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-card" data-category="drinks" data-name="Rose Lassi" data-price="160">
+      <div class="menu-card__image">
+        <img src="https://images.unsplash.com/photo-1546173159-315724a31696?auto=format&fit=crop&w=500&q=80" alt="Rose Lassi" loading="lazy" />
+        <button class="menu-card__save" aria-label="Save dish"><i class="fa-regular fa-heart"></i></button>
+      </div>
+      <div class="menu-card__body">
+        <div class="menu-card__top">
+          <h3>Rose Lassi</h3>
+          <span class="menu-card__rating"><i class="fa-solid fa-star"></i> 4.7</span>
+        </div>
+        <p>Chilled yoghurt drink, lightly sweetened with rose.</p>
+        <div class="menu-card__footer">
+          <span class="price">Rs 160</span>
+          <span class="menu-card__cat">Desserts &amp; Drinks</span>
+          <button class="menu-card__add-cart" data-name="Rose Lassi" data-price="160">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="menu-card" data-category="biryani" data-name="Chicken Pulao" data-price="320">
+      <div class="menu-card__image">
+        <img src="https://images.unsplash.com/photo-1596797038530-2c107229654b?auto=format&fit=crop&w=500&q=80" alt="Chicken Pulao" loading="lazy" />
+        <button class="menu-card__save" aria-label="Save dish"><i class="fa-regular fa-heart"></i></button>
+      </div>
+      <div class="menu-card__body">
+        <div class="menu-card__top">
+          <h3>Chicken Pulao</h3>
+          <span class="menu-card__rating"><i class="fa-solid fa-star"></i> 4.6</span>
+        </div>
+        <p>Fragrant rice cooked in a light chicken stock.</p>
+        <div class="menu-card__footer">
+          <span class="price">Rs 320</span>
+          <span class="menu-card__cat">Biryani &amp; Rice</span>
+          <button class="menu-card__add-cart" data-name="Chicken Pulao" data-price="320">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <p class="menu__empty" id="menuEmpty" hidden>No dishes in this category yet — check back soon.</p>
+</section>
+
+<!-- ================= SERVICES ================= -->
+<section class="services" id="services">
+  <div class="section-head">
+    <h2>How to Zaayka</h2>
+    <p>However you'd like your karahi, we'll get it to you.</p>
+  </div>
+
+  <div class="services__grid">
+    <div class="service">
+      <i class="fa-solid fa-utensils"></i>
+      <h3>Dine-In</h3>
+      <p>Warm, family-friendly seating with a full à la carte menu.</p>
+    </div>
+    <div class="service service--accent">
+      <i class="fa-solid fa-bag-shopping"></i>
+      <h3>Takeaway</h3>
+      <p>Order ahead and skip the wait — ready in twenty minutes.</p>
+    </div>
+    <div class="service">
+      <i class="fa-solid fa-truck-fast"></i>
+      <h3>Home Delivery</h3>
+      <p>Hot, sealed and on your doorstep within the hour.</p>
+    </div>
+    <div class="service service--accent">
+      <i class="fa-solid fa-handshake-angle"></i>
+      <h3>Catering</h3>
+      <p>Full-service catering for weddings, offices and gatherings.</p>
+    </div>
+    <div class="service">
+      <i class="fa-solid fa-champagne-glasses"></i>
+      <h3>Private Events</h3>
+      <p>Book our upper floor for birthdays, mehndis and dinners.</p>
+    </div>
+    <div class="service service--accent">
+      <i class="fa-solid fa-calendar-check"></i>
+      <h3>Online Reservation</h3>
+      <p>Reserve a table in under a minute, no phone call needed.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GALLERY ================= -->
+<section class="gallery" id="gallery">
+  <div class="section-head section-head--light">
+    <h2>Inside Zaayka</h2>
+    <p>A look at the kitchen, the dining room, and the plates in between.</p>
+  </div>
+
+  <div class="gallery__grid" id="galleryGrid">
+    <button class="gallery__item gallery__item--tall" data-caption="The dining room, set for evening service">
+      <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=700&q=80" alt="Zaayka dining room" loading="lazy" />
+      <span class="gallery__overlay"><i class="fa-solid fa-expand"></i></span>
+    </button>
+    <button class="gallery__item" data-caption="Chicken Karahi, straight off the flame">
+      <img src="https://images.unsplash.com/photo-1631452180519-c014fe946bc7?auto=format&fit=crop&w=600&q=80" alt="Chicken karahi" loading="lazy" />
+      <span class="gallery__overlay"><i class="fa-solid fa-expand"></i></span>
+    </button>
+    <button class="gallery__item" data-caption="Our head chef hand-grinding the morning's spices">
+      <img src="https://images.unsplash.com/photo-1583394293214-28ded15ee548?auto=format&fit=crop&w=600&q=80" alt="Chef at work" loading="lazy" />
+      <span class="gallery__overlay"><i class="fa-solid fa-expand"></i></span>
+    </button>
+    <button class="gallery__item" data-caption="Rose lassi, chilled and ready to serve">
+      <img src="https://images.unsplash.com/photo-1546173159-315724a31696?auto=format&fit=crop&w=600&q=80" alt="Rose lassi drink" loading="lazy" />
+      <span class="gallery__overlay"><i class="fa-solid fa-expand"></i></span>
+    </button>
+    <button class="gallery__item gallery__item--tall" data-caption="Naan fresh from the tandoor">
+      <img src="https://images.unsplash.com/photo-1600891964092-4316c288032e?auto=format&fit=crop&w=700&q=80" alt="Fresh naan bread" loading="lazy" />
+      <span class="gallery__overlay"><i class="fa-solid fa-expand"></i></span>
+    </button>
+    <button class="gallery__item" data-caption="Mutton handi, simmered for four hours">
+      <img src="https://images.unsplash.com/photo-1633945274405-b6c8069047b0?auto=format&fit=crop&w=600&q=80" alt="Mutton handi" loading="lazy" />
+      <span class="gallery__overlay"><i class="fa-solid fa-expand"></i></span>
+    </button>
+    <button class="gallery__item" data-caption="Kheer, finished with pistachio">
+      <img src="https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=600&q=80" alt="Kheer dessert" loading="lazy" />
+      <span class="gallery__overlay"><i class="fa-solid fa-expand"></i></span>
+    </button>
+  </div>
+</section>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox">
+  <button class="lightbox__close" id="lightboxClose" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+  <button class="lightbox__nav lightbox__prev" id="lightboxPrev" aria-label="Previous image"><i class="fa-solid fa-chevron-left"></i></button>
+  <figure class="lightbox__figure">
+    <img src="" alt="" id="lightboxImg" />
+    <figcaption id="lightboxCaption"></figcaption>
+  </figure>
+  <button class="lightbox__nav lightbox__next" id="lightboxNext" aria-label="Next image"><i class="fa-solid fa-chevron-right"></i></button>
+</div>
+
+<!-- ================= TESTIMONIALS ================= -->
+<section class="testimonials" id="testimonials">
+  <div class="section-head">
+    <h2>What Lahore Says</h2>
+  </div>
+
+  <div class="testimonial-carousel">
+    <div class="testimonial-track" id="testimonialTrack">
+      <div class="testimonial">
+        <span class="testimonial__quote">&ldquo;</span>
+        <p>The karahi tastes exactly like my nani's — I don't say that lightly.
+          We've been coming every Friday for two years now.</p>
+        <div class="testimonial__author">
+          <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=100&q=80" alt="Ayesha Malik" />
+          <div>
+            <strong>Ayesha Malik</strong>
+            <span>Gulberg, Lahore</span>
+          </div>
+          <span class="testimonial__stars">★★★★★</span>
+        </div>
+      </div>
+
+      <div class="testimonial">
+        <span class="testimonial__quote">&ldquo;</span>
+        <p>Catered our office dinner for forty people — food arrived hot, on time,
+          and there wasn't a single plate left over. Booking again next quarter.</p>
+        <div class="testimonial__author">
+          <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=100&q=80" alt="Hamza Sheikh" />
+          <div>
+            <strong>Hamza Sheikh</strong>
+            <span>DHA, Lahore</span>
+          </div>
+          <span class="testimonial__stars">★★★★★</span>
+        </div>
+      </div>
+
+      <div class="testimonial">
+        <span class="testimonial__quote">&ldquo;</span>
+        <p>Best mutton handi in the city, full stop. The naan alone is worth the drive
+          from Model Town.</p>
+        <div class="testimonial__author">
+          <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=100&q=80" alt="Sana Tariq" />
+          <div>
+            <strong>Sana Tariq</strong>
+            <span>Model Town, Lahore</span>
+          </div>
+          <span class="testimonial__stars">★★★★★</span>
+        </div>
+      </div>
+
+      <div class="testimonial">
+        <span class="testimonial__quote">&ldquo;</span>
+        <p>Booked a table for my parents' anniversary — the staff decorated it
+          without us even asking. That's the kind of place this is.</p>
+        <div class="testimonial__author">
+          <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=100&q=80" alt="Bilal Ahmed" />
+          <div>
+            <strong>Bilal Ahmed</strong>
+            <span>Johar Town, Lahore</span>
+          </div>
+          <span class="testimonial__stars">★★★★★</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="testimonial-controls">
+      <button id="testimonialPrev" aria-label="Previous review"><i class="fa-solid fa-chevron-left"></i></button>
+      <div class="testimonial-dots" id="testimonialDots"></div>
+      <button id="testimonialNext" aria-label="Next review"><i class="fa-solid fa-chevron-right"></i></button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= BOOKING ================= -->
+<section class="booking" id="booking">
+  <div class="booking__inner">
+    <div class="booking__side">
+      <h2>Book a Table</h2>
+      <p>Reserve ahead, especially for Friday and Saturday evenings —
+        our dining room fills up fast.</p>
+      <ul class="booking__facts">
+        <li><i class="fa-solid fa-clock"></i> Open daily, 11:00 AM – 11:30 PM</li>
+        <li><i class="fa-solid fa-users"></i> Tables for 2 up to private parties of 40</li>
+        <li><i class="fa-solid fa-phone"></i> +92 300 1234567</li>
+      </ul>
+    </div>
+
+    <form class="booking__form" id="bookingForm" novalidate>
+      <div class="form-row">
+        <div class="form-field">
+          <label for="bookName">Full name</label>
+          <input type="text" id="bookName" name="name" placeholder="Your name" required />
+          <span class="form-error"></span>
+        </div>
+        <div class="form-field">
+          <label for="bookEmail">Email</label>
+          <input type="email" id="bookEmail" name="email" placeholder="you@example.com" required />
+          <span class="form-error"></span>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-field">
+          <label for="bookPhone">Phone number</label>
+          <input type="tel" id="bookPhone" name="phone" placeholder="03xxxxxxxxx" required />
+          <span class="form-error"></span>
+        </div>
+        <div class="form-field">
+          <label for="bookGuests">Guests</label>
+          <select id="bookGuests" name="guests" required>
+            <option value="">Select</option>
+            <option>1 guest</option>
+            <option>2 guests</option>
+            <option>3 guests</option>
+            <option>4 guests</option>
+            <option>5–8 guests</option>
+            <option>9+ guests (private party)</option>
+          </select>
+          <span class="form-error"></span>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-field">
+          <label for="bookDate">Date</label>
+          <input type="date" id="bookDate" name="date" required />
+          <span class="form-error"></span>
+        </div>
+        <div class="form-field">
+          <label for="bookTime">Time</label>
+          <input type="time" id="bookTime" name="time" required />
+          <span class="form-error"></span>
+        </div>
+      </div>
+
+      <div class="form-field">
+        <label for="bookRequest">Special request <span class="optional">(optional)</span></label>
+        <textarea id="bookRequest" name="request" rows="3" placeholder="Birthday cake, high chair, window seat…"></textarea>
+      </div>
+
+      <button type="submit" class="btn btn--primary btn--block">Book Table</button>
+    </form>
+  </div>
+</section>
+
+<!-- Booking success modal -->
+<div class="modal" id="bookingModal">
+  <div class="modal__box">
+    <div class="modal__icon"><i class="fa-solid fa-check"></i></div>
+    <h3>Table Reserved</h3>
+    <p id="modalMessage">We've saved your table. A confirmation text is on its way.</p>
+    <button class="btn btn--primary" id="modalClose">Done</button>
+  </div>
+</div>
+
+<!-- ================= CONTACT ================= -->
+<section class="contact" id="contact">
+  <div class="section-head section-head--light">
+    <h2>Get in Touch</h2>
+  </div>
+
+  <div class="contact__wrapper">
+    <div class="contact__info">
+      <h3>Contact Details</h3>
+      <p><i class="fa-solid fa-phone"></i> +92 300 1234567</p>
+      <p><i class="fa-solid fa-envelope"></i> hello@zaayka.pk</p>
+      <p><i class="fa-solid fa-location-dot"></i> Main Boulevard, Lahore, Pakistan</p>
+      <p class="contact__hours"><i class="fa-solid fa-clock"></i> Mon–Sun: 11:00 AM – 11:30 PM</p>
+
+      <div class="contact__social">
+        <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+        <a href="#" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+      </div>
+    </div>
+
+    <form class="contact__form" id="contactForm" novalidate>
+      <div class="form-field">
+        <label for="cName">Name</label>
+        <input type="text" id="cName" placeholder="Your name" required />
+        <span class="form-error"></span>
+      </div>
+      <div class="form-field">
+        <label for="cEmail">Email</label>
+        <input type="email" id="cEmail" placeholder="you@example.com" required />
+        <span class="form-error"></span>
+      </div>
+      <div class="form-field">
+        <label for="cSubject">Subject</label>
+        <input type="text" id="cSubject" placeholder="What's this about?" />
+      </div>
+      <div class="form-field">
+        <label for="cMessage">Message</label>
+        <textarea id="cMessage" rows="4" placeholder="Tell us more…" required></textarea>
+        <span class="form-error"></span>
+      </div>
+      <button type="submit" class="btn btn--primary btn--block">Send Message</button>
+      <p class="form-success" id="contactSuccess" hidden>Message sent — we'll reply within a day. <i class="fa-solid fa-check"></i></p>
+    </form>
+  </div>
+</section>
+
+<!-- ================= LOCATION ================= -->
+<section class="location">
+  <div class="location__map">
+    <iframe
+      title="Zaayka location on the map"
+      src="https://www.google.com/maps?q=Lahore,Pakistan&output=embed"
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade">
+    </iframe>
+  </div>
+  <div class="location__panel">
+    <h3>Find Us</h3>
+    <p>Main Boulevard, Lahore, Pakistan</p>
+    <p class="location__hours">Open daily · 11:00 AM – 11:30 PM</p>
+    <a class="btn btn--ghost" href="https://www.google.com/maps/search/?api=1&query=Lahore+Pakistan" target="_blank" rel="noopener">
+      Get Directions <i class="fa-solid fa-arrow-up-right-from-square"></i>
+    </a>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer class="footer">
+  <div class="footer__inner">
+    <div class="footer__col footer__brand">
+      <span class="brand__name">Zaayka</span>
+      <p>Where tradition meets taste — a family-run desi kitchen in the heart of Lahore.</p>
+      <div class="footer__social">
+        <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+        <a href="#" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+      </div>
+    </div>
+
+    <div class="footer__col">
+      <h4>Explore</h4>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+      </ul>
+    </div>
+
+    <div class="footer__col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#services">Dine-In</a></li>
+        <li><a href="#services">Home Delivery</a></li>
+        <li><a href="#services">Takeaway</a></li>
+        <li><a href="#services">Catering</a></li>
+      </ul>
+    </div>
+
+    <div class="footer__col">
+      <h4>Contact</h4>
+      <p><i class="fa-solid fa-location-dot"></i> Main Boulevard, Lahore</p>
+      <p><i class="fa-solid fa-phone"></i> +92 300 1234567</p>
+      <p><i class="fa-solid fa-envelope"></i> hello@zaayka.pk</p>
+    </div>
+  </div>
+
+  <div class="footer__bottom">
+    <p>&copy; 2026 Zaayka Restaurant. All rights reserved.</p>
+  </div>
+</footer>
+
+<button class="back-to-top" id="backToTop" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+
+<script src="script.js"></script>
+</body>
+</html>
