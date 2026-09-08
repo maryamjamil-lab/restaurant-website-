@@ -1,10 +1,6 @@
-/* ================= script.js ================= */
 document.addEventListener('DOMContentLoaded', function() {
     'use strict';
 
-    // ================================================================
-    // 1. THEME TOGGLE
-    // ================================================================
     const themeToggle = document.getElementById('themeToggle');
     const icon = themeToggle.querySelector('i');
 
@@ -30,9 +26,6 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     });
 
-    // ================================================================
-    // 2. NAVBAR SCROLL EFFECT
-    // ================================================================
     const navbar = document.getElementById('navbar');
     window.addEventListener('scroll', function() {
         if (window.scrollY > 80) {
@@ -42,9 +35,7 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     }, { passive: true });
 
-    // ================================================================
-    // 3. MOBILE MENU
-    // ================================================================
+
     const hamburger = document.getElementById('hamburger');
     const mobileMenu = document.getElementById('mobileMenu');
     const mobileOverlay = document.getElementById('mobileOverlay');
@@ -80,9 +71,7 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     });
 
-    // ================================================================
-    // 4. ACTIVE NAV LINK
-    // ================================================================
+   
     const sections = document.querySelectorAll('section[id]');
     const navLinks = document.querySelectorAll('.nav-link');
 
@@ -107,9 +96,7 @@ document.addEventListener('DOMContentLoaded', function() {
     window.addEventListener('scroll', updateActiveLink, { passive: true });
     window.addEventListener('load', updateActiveLink);
 
-    // ================================================================
-    // 5. BACK TO TOP
-    // ================================================================
+ 
     const backToTop = document.getElementById('backToTop');
     window.addEventListener('scroll', function() {
         if (window.scrollY > 600) {
@@ -123,9 +110,7 @@ document.addEventListener('DOMContentLoaded', function() {
         window.scrollTo({ top: 0, behavior: 'smooth' });
     });
 
-    // ================================================================
-    // 6. SCROLL REVEAL
-    // ================================================================
+   
     const revealElements = document.querySelectorAll('.featured-item, .about, .service, .menu-card, .gallery__item, .testimonial');
     const revealObserver = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
@@ -140,9 +125,7 @@ document.addEventListener('DOMContentLoaded', function() {
         revealObserver.observe(el);
     });
 
-    // ================================================================
-    // 7. STATS COUNTER
-    // ================================================================
+ 
     const statNumbers = document.querySelectorAll('.stat__number');
     const statsObserver = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
@@ -174,9 +157,7 @@ document.addEventListener('DOMContentLoaded', function() {
         }, stepTime);
     }
 
-    // ================================================================
-    // 8. MENU FILTERING
-    // ================================================================
+
     const tabs = document.querySelectorAll('.menu__tab');
     const menuCards = document.querySelectorAll('.menu-card');
     const menuEmpty = document.getElementById('menuEmpty');
@@ -204,9 +185,7 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
 
-    // ================================================================
-    // 9. SAVE/HEART BUTTON
-    // ================================================================
+
     const saveButtons = document.querySelectorAll('.menu-card__save');
     saveButtons.forEach(btn => {
         btn.addEventListener('click', function(e) {
@@ -225,9 +204,6 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
 
-    // ================================================================
-    // 10. GALLERY LIGHTBOX
-    // ================================================================
     const galleryItems = document.querySelectorAll('.gallery__item');
     const lightbox = document.getElementById('lightbox');
     const lightboxImg = document.getElementById('lightboxImg');
@@ -296,9 +272,7 @@ document.addEventListener('DOMContentLoaded', function() {
         if (e.target === this) closeLightbox();
     });
 
-    // ================================================================
-    // 11. TESTIMONIAL CAROUSEL
-    // ================================================================
+
     const track = document.getElementById('testimonialTrack');
     const testimonials = track.querySelectorAll('.testimonial');
     const dotsContainer = document.getElementById('testimonialDots');
@@ -339,9 +313,6 @@ document.addEventListener('DOMContentLoaded', function() {
         autoRotate = setInterval(nextSlide, 5000);
     });
 
-    // ================================================================
-    // 12. CART FUNCTIONALITY
-    // ================================================================
     let cart = JSON.parse(localStorage.getItem('zaayka_cart')) || [];
 
     const cartSidebar = document.getElementById('cartSidebar');
@@ -499,9 +470,7 @@ document.addEventListener('DOMContentLoaded', function() {
     updateBadge();
     renderCart();
 
-    // ================================================================
-    // 13. BOOKING FORM
-    // ================================================================
+
     const bookingForm = document.getElementById('bookingForm');
     const bookingModal = document.getElementById('bookingModal');
     const modalMessage = document.getElementById('modalMessage');
@@ -569,9 +538,6 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     });
 
-    // ================================================================
-    // 14. CONTACT FORM
-    // ================================================================
     const contactForm = document.getElementById('contactForm');
     const contactSuccess = document.getElementById('contactSuccess');
 
@@ -610,9 +576,6 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     });
 
-    // ================================================================
-    // 15. TOAST NOTIFICATION
-    // ================================================================
     function showToast(message, duration = 2500) {
         let toast = document.querySelector('.toast');
         if (!toast) {
@@ -628,9 +591,6 @@ document.addEventListener('DOMContentLoaded', function() {
         }, duration);
     }
 
-    // ================================================================
-    // 16. SMOOTH SCROLL FOR ANCHOR LINKS
-    // ================================================================
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
         anchor.addEventListener('click', function(e) {
             const href = this.getAttribute('href');
@@ -646,9 +606,7 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
 
-    // ================================================================
-    // 17. DYNAMIC YEAR IN FOOTER
-    // ================================================================
+  
     const footerYear = document.querySelector('.footer__bottom p');
     if (footerYear) {
         const currentYear = new Date().getFullYear();
